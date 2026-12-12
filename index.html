@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANDREA — Portafolio Editorial &amp; Revista de Diseño</title>
+    <meta
+      name="description"
+      content="Portafolio web estilo revista en papel crema real con toques rojos, inspirado en la estética editorial táctil y cinética."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <!-- Capas táctiles reales de papel de revista -->
+    <div class="paper-grain-overlay" aria-hidden="true"></div>
+    <div class="paper-fibers-overlay" aria-hidden="true"></div>
+
+    <!-- Menú desplegable con borde inferior de papel rasgado -->
+    <div id="tornMenuOverlay" class="torn-menu-overlay" aria-hidden="true">
+      <div class="torn-menu-sheet">
+        <div class="torn-menu-top">
+          <span class="torn-menu-top__brand" id="menuBrandTitle">La Revista de Diseño</span>
+          <button
+            id="menuCloseBtn"
+            class="menu-toggle is-open"
+            aria-label="Cerrar menú"
+            type="button"
+          >
+            <span class="menu-toggle__line menu-toggle__line--top"></span>
+            <span class="menu-toggle__line menu-toggle__line--bottom"></span>
+          </button>
+        </div>
+
+        <nav class="torn-menu-nav" aria-label="Navegación principal">
+          <button class="torn-menu-link is-active" data-nav="index" type="button">
+            <span class="torn-menu-link__num">01</span>
+            <span>PORTADA</span>
+          </button>
+          <button class="torn-menu-link" data-nav="work" type="button">
+            <span class="torn-menu-link__num">02</span>
+            <span>ARCHIVO</span>
+          </button>
+          <button class="torn-menu-link" data-nav="about" type="button">
+            <span class="torn-menu-link__num">03</span>
+            <span>PERFIL</span>
+          </button>
+          <button class="torn-menu-link" data-action="contact" type="button">
+            <span class="torn-menu-link__num">04</span>
+            <span>CONTACTO</span>
+          </button>
+        </nav>
+
+        <div class="torn-menu-footer" id="menuSocials"></div>
+
+        <!-- SVG de borde de papel rasgado colgante -->
+        <svg
+          class="torn-menu-sheet__tear"
+          viewBox="0 0 1440 46"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            fill="#181614"
+            d="M0,0 L1440,0 L1440,16 L1412,24 L1388,12 L1356,31 L1328,18 L1292,38 L1264,14 L1234,28 L1200,15 L1172,36 L1138,17 L1106,30 L1076,13 L1044,39 L1010,20 L978,33 L946,16 L916,29 L884,11 L852,37 L822,19 L790,34 L758,15 L726,41 L692,18 L660,31 L628,14 L594,35 L562,19 L532,29 L498,12 L468,38 L434,20 L402,32 L368,15 L336,36 L306,18 L272,30 L242,14 L210,39 L176,19 L144,31 L110,16 L76,34 L42,18 L14,29 L0,20 Z"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Cortina de transición en papel crema rasgado entre secciones -->
+    <div id="paperWipeCurtain" class="paper-wipe-curtain" aria-hidden="true">
+      <svg
+        class="paper-wipe-curtain__tear-top"
+        viewBox="0 0 1440 48"
+        preserveAspectRatio="none"
+      >
+        <path
+          fill="#f3ece0"
+          d="M0,48 L1440,48 L1440,22 L1408,10 L1374,30 L1342,14 L1308,33 L1274,11 L1242,27 L1208,9 L1174,32 L1140,16 L1104,35 L1070,12 L1038,28 L1002,8 L968,31 L934,15 L900,34 L866,11 L830,29 L796,13 L762,36 L728,14 L692,30 L658,9 L622,32 L588,16 L552,35 L518,12 L484,29 L448,10 L414,33 L380,15 L344,31 L310,11 L276,28 L240,14 L206,35 L170,13 L136,29 L102,10 L68,32 L34,16 L0,26 Z"
+        />
+      </svg>
+    </div>
+
+    <!-- Escenario principal del pliego de revista (con animación 360° de entrada) -->
+    <main id="magazineStage" class="magazine-stage is-intro-init">
+      <!-- Cabecera fija de revista -->
+      <header class="mag-header">
+        <div class="mag-header__meta">
+          <span class="mag-header__dot"></span>
+          <span id="headerLocation">Madrid, ES</span>
+          <span>·</span>
+          <span id="headerIssue">VOL. IV · N° 12</span>
+        </div>
+
+        <button class="mag-header__brand" id="headerBrandBtn" type="button">
+          <span id="headerPublication">La Revista de Diseño</span>
+        </button>
+
+        <div class="mag-header__actions">
+          <button
+            id="replayIntroBtn"
+            class="replay-intro-btn"
+            type="button"
+            title="Reproducir animación de portada"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Desplegar</span>
+          </button>
+          <button
+            id="menuOpenBtn"
+            class="menu-toggle"
+            aria-label="Abrir menú"
+            type="button"
+          >
+            <span class="menu-toggle__line menu-toggle__line--top"></span>
+            <span class="menu-toggle__line menu-toggle__line--bottom"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ================================================================
+           VISTA 1: PORTADA ("INDEX")
+           ================================================================ -->
+      <section id="view-index" class="mag-view is-active" aria-label="Portada de la revista">
+        <!-- Tira superior de 3 columnas (igual al ejemplo del video) -->
+        <div class="showcase-strip" id="topShowcaseStrip"></div>
+
+        <!-- Gran cabecera tipográfica sobre bloque oscuro -->
+        <div class="masthead-banner-wrap">
+          <div class="masthead-banner">
+            <span class="masthead-banner__stamp" id="mastheadStamp">EDICIÓN 2026</span>
+            <h1 class="masthead-banner__text" id="mastheadTitle">ANDREA</h1>
+          </div>
+        </div>
+
+        <!-- Pliego asimétrico principal de portada -->
+        <div class="cover-spread" id="coverSpread"></div>
+
+        <!-- Tarjetas apiladas interactivas estilo revista de colección -->
+        <div class="stacked-cards-section">
+          <div class="section-bar">
+            <h2 class="section-bar__title">Cuaderno de Edición</h2>
+            <span class="section-bar__meta">04 Principios de Autor · Papel &amp; Pigmento</span>
+          </div>
+          <div class="editorial-deck" id="editorialDeck"></div>
+        </div>
+
+        <!-- Marquesina continua inferior -->
+        <div class="marquee-band">
+          <div class="marquee-track" id="marqueeTrack"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VISTA 2: ARCHIVO ("WORK") — LOMOS HORIZONTALES EXPANDIBLES
+           ================================================================ -->
+      <section id="view-work" class="mag-view" aria-label="Archivo de proyectos">
+        <div class="work-shell">
+          <aside class="work-left-rail">
+            <span class="work-left-rail__label" id="railPublication">La Revista de Diseño</span>
+            <span class="work-left-rail__meta" id="railLocation">Madrid, ES</span>
+          </aside>
+
+          <div class="work-scroller" id="workScroller">
+            <!-- Panel introductorio FEATURED WORK + sello rojo -->
+            <div class="work-intro-panel" id="workIntroPanel"></div>
+
+            <!-- Aquí JS inyecta los lomos verticales expandibles -->
+            <div id="workSpinesAnchor" style="display: contents"></div>
+
+            <!-- Panel próximo lanzamiento -->
+            <div class="work-upcoming-panel" id="workUpcomingPanel"></div>
+
+            <!-- Panel final ¡HABLEMOS! -->
+            <div class="work-talk-panel" id="workTalkPanel"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VISTA 3: PERFIL & COLOFÓN ("ABOUT")
+           ================================================================ -->
+      <section id="view-about" class="mag-view" aria-label="Perfil y colofón">
+        <div class="about-container" id="aboutContainer"></div>
+      </section>
+
+      <!-- Pie de página editorial -->
+      <footer class="mag-footer">
+        <span id="footerCopy">ANDREA © 2026 · EDICIÓN IMPRESA EN PAPEL CREMA</span>
+        <div class="mag-footer__links" id="footerSocials"></div>
+      </footer>
+    </main>
+
+    <!-- Modal editorial (Caso de estudio o Postal de contacto) -->
+    <div id="editorialModal" class="editorial-modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="editorial-modal__card">
+        <button id="modalCloseBtn" class="editorial-modal__close" type="button" aria-label="Cerrar">
+          ✕
+        </button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
